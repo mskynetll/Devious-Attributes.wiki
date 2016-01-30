@@ -26,6 +26,7 @@ String Property NymphomaniacAttributeId = "_Datt_Nymphomaniac" AutoReadonly Hidd
 Devious Attributes fires several events as notifications for changes.
 
 * Event name : "Datt_AttributeChanged"
+
 This event fires whenever any attribute is changed by Devious Attributes. 
 Event parameters : Form actor, string attributeKey, float value
 For the reference, the code that sends this event:
@@ -40,6 +41,7 @@ EndIf
 The actor parameter, for now will be player reference
 
 * Event name : "Datt_FetishChanged"
+
 This event fires whenever any fetish value is changed by Devious Attributes. 
 Event parameters : Form actor, string fetishKey, float value
 For the reference, the code that sends this event:
@@ -54,6 +56,7 @@ EndIf
 The actor parameter, for now will be player reference
 
 * Event name : "Datt_SoulStateChanged"
+
 This event fires whenever any soul state value is changed by Devious Attributes. 
 Event parameters : Form actor, float value
 For the reference, the code that sends this event:
