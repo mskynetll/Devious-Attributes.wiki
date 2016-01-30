@@ -74,3 +74,30 @@ Int Property State_WillingSlave = 1 AutoReadonly Hidden
 Int Property State_ForcedSlave = 2 AutoReadonly Hidden
 ```
 
+### Sending player decisions
+We will start with the enumeration:
+
+#### player response types
+* -2 -> Strongly refuse
+* -1 -> Meekly refuse
+* 0 -> Neutral
+* 1 -> Agreed, but not eagerly
+* 2 -> Enthusiastic
+
+#### decision types
+
+* 0 -> regular master command (i.e "fetch me some food!")
+* 1 -> humiliating
+* 2 -> painful
+* 3 -> exhibitionist
+* 4 -> sex
+
+There are four events - Datt_PlayerDecision1, Datt_PlayerDecision2, Datt_PlayerDecision3, Datt_PlayerDecision4 for sending multiple decision types in one "player decision" request. So, If a request is both humiliating and is sex related, and player meekly refused, sending the decision can look like:
+
+```Papyrus
+int decisionEventId = ModEvent.Create("Datt_PlayerDecision2")
+ModEvent.PushInt(decisionEventId, -1)
+ModEvent.PushInt(decisionEventId, 1)
+ModEvent.PushInt(decisionEventId, 4)
+ModEvent.Send(decisionEventId)
+```
