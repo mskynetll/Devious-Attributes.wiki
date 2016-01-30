@@ -13,4 +13,4 @@ Modders will be able to send player decision information, and Devious Attributes
   4. Obedience - Represents long-term conditioning to obey. Can be used by modders to determine if the player even has choice, or if the player is conditioned enough and cannot disobey
   5. Submissiveness - Calculated value - can be used by modders to determine which choices player has the mental strength to make - too much submissiveness and player cannot refuse?
 * Relationship between player and master has "state" - in Devious Attributes it is called "Soul State". Different values for this state control how stats are recalculated. The possible states are:
- ** Free Spirit - the player is free
+  ** Free Spirit - the player is free
