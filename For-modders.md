@@ -2,8 +2,9 @@
 ## Here you will see detailed events information and information on how to access the stat values
 
 ### Stat values
-The stats are stored with the following keys by using StorageUtil from PapyrusUtil library
+The stats are stored with the following keys by using StorageUtil script from [PapyrusUtil](http://www.nexusmods.com/skyrim/mods/58705/?) library
 
+They key names I believe are self-explanatory
 ```Papyrus
 String Property SoulStateAttributeId = "_Datt_Soul_State" AutoReadonly Hidden
 
@@ -19,4 +20,20 @@ String Property HumiliationLoverAttributeId = "_Datt_HumiliationLover" AutoReado
 String Property ExhibitionistAttributeId = "_Datt_Exhibitionist" AutoReadonly Hidden
 String Property MasochistAttributeId = "_Datt_Masochist" AutoReadonly Hidden
 String Property NymphomaniacAttributeId = "_Datt_Nymphomaniac" AutoReadonly Hidden
+```
+
+### Events - out
+Devious Attributes fires several events as notifications for changes.
+
+* ```Papyrus String Property AttributeChangedEventName = "Datt_AttributeChanged" AutoReadonly Hidden ```
+This event fires whenever any attribute is changed by Devious Attributes. 
+Event parameters : Form actor, string attributeKey, float value
+For the reference, the code that sends this event:
+```Papyrus
+If (attributeChangedEventId)
+        ModEvent.PushForm(attributeChangedEventId, akActor) 
+        ModEvent.PushString(attributeChangedEventId, attributeId)
+        ModEvent.PushFloat(attributeChangedEventId, valueToSet)
+        ModEvent.Send(attributeChangedEventId)
+EndIf
 ```
