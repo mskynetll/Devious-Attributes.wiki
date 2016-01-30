@@ -1,5 +1,5 @@
 # This is API reference for modders. 
-## Here you will see detailed events information and information on how to access the stat values
+Here you will see detailed events information and information on how to access the stat values
 
 ### Stat values
 The stats are stored with the following keys by using StorageUtil script from [PapyrusUtil](http://www.nexusmods.com/skyrim/mods/58705/?) library
@@ -67,3 +67,10 @@ If(soulStateChangedEventId)
   ModEvent.Send(soulStateChangedEventId)
 EndIf
 ```
+Soul states, are defined as follows
+```Papyrus
+Int Property State_FreeSpirit = 0 AutoReadonly Hidden
+Int Property State_WillingSlave = 1 AutoReadonly Hidden
+Int Property State_ForcedSlave = 2 AutoReadonly Hidden
+```
+
