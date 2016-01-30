@@ -13,4 +13,7 @@ Modders will be able to send player decision information, and Devious Attributes
   4. Obedience - Represents long-term conditioning to obey. Can be used by modders to determine if the player even has choice, or if the player is conditioned enough and cannot disobey
   5. Submissiveness - Calculated value - can be used by modders to determine which choices player has the mental strength to make - too much submissiveness and player cannot refuse?
 * Relationship between player and master has "state" - in Devious Attributes it is called "Soul State". Different values for this state control how stats are recalculated. The possible states are:
-  ** Free Spirit - the player is free
+  1. Free Spirit - the player is free. In case of good and bad events, stats are calculated as per settings
+  2. Willing Sub - the player is in voluntary servitude. Stat changes are handled differently - for example, refusing master order will decrease pride -> "I have failed my master..."
+  3. Forced Slave - the player is in forced servitude. Stat changes are handled similarly to "Free Spirit" state, but in some cases the changes increase in magnitude. For example, willpower cost of refusing while in this state will be higher
+* Events from other mods will affect the stats. For example the "I don't like the way you look!" scene from SD+ will decrease significantly pride and self-esteem values
