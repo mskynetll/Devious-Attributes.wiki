@@ -101,3 +101,24 @@ ModEvent.PushInt(decisionEventId, 1)
 ModEvent.PushInt(decisionEventId, 4)
 ModEvent.Send(decisionEventId)
 ```
+
+If there is a need to send player decisions with extra decrease/increase to pride/self-esteem, there are four events for this as well
+
+```Papyrus
+String Property PlayerDecisionWithExtraEventName1 = "Datt_PlayerDecision1WithExtra" AutoReadonly Hidden
+String Property PlayerDecisionWithExtraEventName2 = "Datt_PlayerDecision2WithExtra" AutoReadonly Hidden
+String Property PlayerDecisionWithExtraEventName3 = "Datt_PlayerDecision3WithExtra" AutoReadonly Hidden
+String Property PlayerDecisionWithExtraEventName4 = "Datt_PlayerDecision4WithExtra" AutoReadonly Hidden
+```
+The principle here is the same like with Datt_PlayerDecision[num] events, except that the Datt_PlayerDecision[num]WithExtra events will take two additional int parameters, that represent extra change in pride and self-esteem.
+
+So, if a request is both humiliating and is sex related, player meekly refused, and there is extra decrease to both pride and self-esteem, the event can be sent like this:
+```Papyrus
+int decisionEventId = ModEvent.Create("Datt_PlayerDecision2WithExtra")
+ModEvent.PushInt(decisionEventId, -1) ;player response type - meek refusal
+ModEvent.PushInt(decisionEventId, 1) ;decision type - humiliating
+ModEvent.PushInt(decisionEventId, 4) ;decision type - sex related
+ModEvent.PushInt(decisionEventId, -15) ;extra decrease in pride
+ModEvent.PushInt(decisionEventId, -20) ;extra decrease in self-esteem
+ModEvent.Send(decisionEventId)
+```
