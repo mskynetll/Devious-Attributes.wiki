@@ -30,7 +30,7 @@ String Property NymphomaniacAttributeId = "_Datt_Nymphomaniac" AutoReadonly Hidd
 
 * Event name : "Datt_SetAttribute"<br/>
 This event will set value of specified attribute in a thread-safe way 
-The event expects two parameters -> string (StorgateUtil key defined above) and float and can be sent using ModEvent
+The event expects two parameters -> string (StorgateUtil key defined above) and float (new attribute value) and can be sent using ModEvent
 
 ### Events - out
 Devious Attributes fires several events as notifications for changes.
