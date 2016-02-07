@@ -7,6 +7,7 @@ The stats are stored with the following keys by using StorageUtil script from [P
 They key names I believe are self-explanatory. StorageUtil can be used to read the attribute values. If they need to be changed, Devious Attributes listenes to event "Datt_SetAttribute"
 the event expects those parameters -> (string attributeId, float value)
 The event handler ensures that the values are changed in a thread-safe way (by using GlobalVariable instances)
+(This is also described in "Events-in" category)
 
 ```Papyrus
 String Property SoulStateAttributeId = "_Datt_Soul_State" AutoReadonly Hidden
@@ -24,6 +25,18 @@ String Property ExhibitionistAttributeId = "_Datt_Exhibitionist" AutoReadonly Hi
 String Property MasochistAttributeId = "_Datt_Masochist" AutoReadonly Hidden
 String Property NymphomaniacAttributeId = "_Datt_Nymphomaniac" AutoReadonly Hidden
 ```
+
+### Events - in
+
+* Event name : "Datt_SetAttribute"
+This event will set value of specified attribute in a thread-safe way 
+```Papyrus
+;event handler in Devious Attributes is defined like this
+Event OnSetAttribute(string attributeId, float value)
+	Attributes.SetPlayerAttribute(attributeId,value)
+EndEvent
+```
+The event as one can see expects two parameters -> string and float and can be sent using ModEvent
 
 ### Events - out
 Devious Attributes fires several events as notifications for changes.
