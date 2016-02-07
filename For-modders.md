@@ -4,7 +4,10 @@ Here you will see detailed events information and information on how to access t
 ### Stat values
 The stats are stored with the following keys by using StorageUtil script from [PapyrusUtil](http://www.nexusmods.com/skyrim/mods/58705/?) library
 
-They key names I believe are self-explanatory
+They key names I believe are self-explanatory. StorageUtil can be used to read the attribute values. If they need to be changed, Devious Attributes listenes to event "Datt_SetAttribute"
+the event expects those parameters -> (string attributeId, float value)
+The event handler ensures that the values are changed in a thread-safe way (by using GlobalVariable instances)
+
 ```Papyrus
 String Property SoulStateAttributeId = "_Datt_Soul_State" AutoReadonly Hidden
 
