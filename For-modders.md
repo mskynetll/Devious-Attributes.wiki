@@ -26,10 +26,10 @@ String Property NymphomaniacAttributeId = "_Datt_Nymphomaniac" AutoReadonly Hidd
 ### Events - in
 
 * Event name : "Datt_SetAttribute"<br/>
-This event will set value of specified attribute 
+This event will set value of specified attribute <br/>
 The event expects two parameters -> string (StorgateUtil attribute key defined above) and float (new attribute value) and can be sent using ModEvent script
 * Event name : "Datt_ModAttribute"<br/>
-This event will mod (increase/decrease) specified attribute 
+This event will mod (increase/decrease) specified attribute <br/>
 The event expects two parameters -> string (StorgateUtil attribute key defined above) and float (new attribute value) and can be sent using ModEvent script
 
 ### Events - out
