@@ -2,12 +2,9 @@
 Here you will see detailed events information and information on how to access the stat values
 
 ### Stat values
-The stats are stored with the following keys by using StorageUtil script from [PapyrusUtil](http://www.nexusmods.com/skyrim/mods/58705/?) library
+The stats can be read with the following keys by using StorageUtil script from [PapyrusUtil](http://www.nexusmods.com/skyrim/mods/58705/?) library
 
-They key names I believe are self-explanatory. StorageUtil can be used to read the attribute values. If they need to be changed, Devious Attributes listenes to event "Datt_SetAttribute"
-the event expects those parameters -> (string attributeId, float value)
-The event handler ensures that the values are changed in a thread-safe way (by using GlobalVariable instances)
-(This is also described in "Events-in" category)
+They key names I believe are self-explanatory. Note that those keys are read only, for modification of the attributes there are two events that can be sent to Devious Attributes using ModEvent script. More details about this in the "Events - in" section.
 
 ```Papyrus
 String Property SoulStateAttributeId = "_Datt_Soul_State" AutoReadonly Hidden
@@ -29,8 +26,11 @@ String Property NymphomaniacAttributeId = "_Datt_Nymphomaniac" AutoReadonly Hidd
 ### Events - in
 
 * Event name : "Datt_SetAttribute"<br/>
-This event will set value of specified attribute in a thread-safe way 
-The event expects two parameters -> string (StorgateUtil key defined above) and float (new attribute value) and can be sent using ModEvent
+This event will set value of specified attribute 
+The event expects two parameters -> string (StorgateUtil attribute key defined above) and float (new attribute value) and can be sent using ModEvent script
+* Event name : "Datt_ModAttribute"<br/>
+This event will mod (increase/decrease) specified attribute 
+The event expects two parameters -> string (StorgateUtil attribute key defined above) and float (new attribute value) and can be sent using ModEvent script
 
 ### Events - out
 Devious Attributes fires several events as notifications for changes.
