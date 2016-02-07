@@ -28,15 +28,9 @@ String Property NymphomaniacAttributeId = "_Datt_Nymphomaniac" AutoReadonly Hidd
 
 ### Events - in
 
-* Event name : "Datt_SetAttribute"
+* Event name : "Datt_SetAttribute"<br/>
 This event will set value of specified attribute in a thread-safe way 
-```Papyrus
-;event handler in Devious Attributes is defined like this
-Event OnSetAttribute(string attributeId, float value)
-	Attributes.SetPlayerAttribute(attributeId,value)
-EndEvent
-```
-The event as one can see expects two parameters -> string and float and can be sent using ModEvent
+The event expects two parameters -> string (StorgateUtil key defined above) and float and can be sent using ModEvent
 
 ### Events - out
 Devious Attributes fires several events as notifications for changes.
